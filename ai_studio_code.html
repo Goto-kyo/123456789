@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>內在衝突傾向測驗：你的「平衡器」是什麼？</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2em;
+            color: #2980b9;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #27ae60;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .section {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .question-item {
+            background-color: #fefefe;
+            border: 1px solid #e9e9e9;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .score-scale {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .score-scale label {
+            background-color: #ecf0f1;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-size: 0.9em;
+            border: 1px solid #dcdcdc;
+            flex-grow: 1;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .score-scale input[type="radio"] {
+            display: none;
+        }
+
+        .score-scale input[type="radio"]:checked + label {
+            background-color: #3498db;
+            color: white;
+            border-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-scale label:hover {
+            background-color: #dbe4e8;
+        }
+
+        .scoring-table, .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .scoring-table th, .scoring-table td,
+        .result-table th, .result-table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .scoring-table th, .result-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .result-section {
+            background-color: #e8f5e9;
+            border-left: 5px solid #4CAF50;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .result-type h3 {
+            color: #2e7d32;
+            font-size: 1.4em;
+            margin-top: 0;
+            border-bottom: none;
+        }
+
+        .result-type p {
+            margin-bottom: 8px;
+        }
+
+        .result-type strong {
+            color: #1a5e20;
+        }
+
+        .advice {
+            background-color: #f0f8ff;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        .advice strong {
+            color: #2980b9;
+        }
+
+        .summary-score {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .calculate-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 15px 30px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+        }
+
+        .calculate-button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        .final-results {
+            margin-top: 40px;
+            border-top: 2px solid #e0e0e0;
+            padding-top: 30px;
+        }
+
+        .final-results p {
+            font-size: 1.1em;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .final-results .highlight {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #c0392b;
+            margin-top: 15px;
+            display: block;
+        }
+
+        #error-message {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 15px;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+
+            .question-item {
+                padding: 15px;
+            }
+
+            .score-scale label {
+                padding: 6px 10px;
+                font-size: 0.85em;
+            }
+
+            .scoring-table th, .scoring-table td,
+            .result-table th, .result-table td {
+                padding: 10px;
+                font-size: 0.9em;
+            }
+
+            .calculate-button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>內在衝突傾向測驗：你的「平衡器」是什麼？</h1>
+    
+    <div class="section">
+        <h2>一、 測驗目的</h2>
+        <p>評估個人在面對壓力、重要決策或價值觀衝突時，傾向於採取目標導向、和諧導向、穩定導向或直覺導向的應對模式。</p>
+    </div>
+
+    <div class="section">
+        <h2>二、 題目與計分方式</h2>
+        <p>請仔細閱讀以下 12 個敘述，並根據它們與您日常行為的符合程度，選擇最合適的分數。請務必誠實且憑第一直覺作答。</p>
+
+        <h3>評分量尺：</h3>
+        <ul>
+            <li>1 分： 非常不符合</li>
+            <li>2 分： 有點不符合</li>
+            <li>3 分： 尚可/中立</li>
+            <li>4 分： 相當符合</li>
+            <li>5 分： 非常符合</li>
+        </ul>
+
+        <form id="conflict-quiz">
+            <ul class="question-list">
+                <li class="question-item">
+                    <div class="question-text">1. 我認為「完成了什麼」比「與誰一起完成」更重要。(T)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q1_1" name="q1" value="1"><label for="q1_1">1 分</label>
+                        <input type="radio" id="q1_2" name="q1" value="2"><label for="q1_2">2 分</label>
+                        <input type="radio" id="q1_3" name="q1" value="3"><label for="q1_3">3 分</label>
+                        <input type="radio" id="q1_4" name="q1" value="4"><label for="q1_4">4 分</label>
+                        <input type="radio" id="q1_5" name="q1" value="5"><label for="q1_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">2. 當團隊意見不合時，我會優先尋求讓所有人都滿意的解決方案。(H)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q2_1" name="q2" value="1"><label for="q2_1">1 分</label>
+                        <input type="radio" id="q2_2" name="q2" value="2"><label for="q2_2">2 分</label>
+                        <input type="radio" id="q2_3" name="q2" value="3"><label for="q2_3">3 分</label>
+                        <input type="radio" id="q2_4" name="q2" value="4"><label for="q2_4">4 分</label>
+                        <input type="radio" id="q2_5" name="q2" value="5"><label for="q2_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">3. 在做重大決定前，我會詳細列出所有利弊，並進行嚴謹的分析。(S)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q3_1" name="q3" value="1"><label for="q3_1">1 分</label>
+                        <input type="radio" id="q3_2" name="q3" value="2"><label for="q3_2">2 分</label>
+                        <input type="radio" id="q3_3" name="q3" value="3"><label for="q3_3">3 分</label>
+                        <input type="radio" id="q3_4" name="q3" value="4"><label for="q3_4">4 分</label>
+                        <input type="radio" id="q3_5" name="q3" value="5"><label for="q3_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">4. 我相信「最好的決定」往往是當下最有靈感、最順從內心感受的。(I)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q4_1" name="q4" value="1"><label for="q4_1">1 分</label>
+                        <input type="radio" id="q4_2" name="q4" value="2"><label for="q4_2">2 分</label>
+                        <input type="radio" id="q4_3" name="q4" value="3"><label for="q4_3">3 分</label>
+                        <input type="radio" id="q4_4" name="q4" value="4"><label for="q4_4">4 分</label>
+                        <input type="radio" id="q4_5" name="q4" value="5"><label for="q4_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">5. 我習慣為自己設定長遠的目標，並嚴格遵循計劃去執行。(T)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q5_1" name="q5" value="1"><label for="q5_1">1 分</label>
+                        <input type="radio" id="q5_2" name="q5" value="2"><label for="q5_2">2 分</label>
+                        <input type="radio" id="q5_3" name="q5" value="3"><label for="q5_3">3 分</label>
+                        <input type="radio" id="q5_4" name="q5" value="4"><label for="q5_4">4 分</label>
+                        <input type="radio" id="q5_5" name="q5" value="5"><label for="q5_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">6. 我會為了維護關係的和睦，而選擇隱藏自己的真實想法或感受。(H)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q6_1" name="q6" value="1"><label for="q6_1">1 分</label>
+                        <input type="radio" id="q6_2" name="q6" value="2"><label for="q6_2">2 分</label>
+                        <input type="radio" id="q6_3" name="q6" value="3"><label for="q6_3">3 分</label>
+                        <input type="radio" id="q6_4" name="q6" value="4"><label for="q6_4">4 分</label>
+                        <input type="radio" id="q6_5" name="q6" value="5"><label for="q6_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">7. 我不喜歡變動，傾向於選擇那些能讓生活保持穩定和可預測性的選項。(S)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q7_1" name="q7" value="1"><label for="q7_1">1 分</label>
+                        <input type="radio" id="q7_2" name="q7" value="2"><label for="q7_2">2 分</label>
+                        <input type="radio" id="q7_3" name="q7" value="3"><label for="q7_3">3 分</label>
+                        <input type="radio" id="q7_4" name="q7" value="4"><label for="q7_4">4 分</label>
+                        <input type="radio" id="q7_5" name="q7" value="5"><label for="q7_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">8. 我經常被認為是個衝動的人，因為我做決定時很少花時間考慮後果。(I)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q8_1" name="q8" value="1"><label for="q8_1">1 分</label>
+                        <input type="radio" id="q8_2" name="q8" value="2"><label for="q8_2">2 分</label>
+                        <input type="radio" id="q8_3" name="q8" value="3"><label for="q8_3">3 分</label>
+                        <input type="radio" id="q8_4" name="q8" value="4"><label for="q8_4">4 分</label>
+                        <input type="radio" id="q8_5" name="q8" value="5"><label for="q8_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">9. 當我感到壓力時，我會加倍努力工作，直到問題被解決。(T)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q9_1" name="q9" value="1"><label for="q9_1">1 分</label>
+                        <input type="radio" id="q9_2" name="q9" value="2"><label for="q9_2">2 分</label>
+                        <input type="radio" id="q9_3" name="q9" value="3"><label for="q9_3">3 分</label>
+                        <input type="radio" id="q9_4" name="q9" value="4"><label for="q9_4">4 分</label>
+                        <input type="radio" id="q9_5" name="q9" value="5"><label for="q9_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">10. 即使成果不完美，只要大家在過程中感到快樂，我就覺得值得了。(H)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q10_1" name="q10" value="1"><label for="q10_1">1 分</label>
+                        <input type="radio" id="q10_2" name="q10" value="2"><label for="q10_2">2 分</label>
+                        <input type="radio" id="q10_3" name="q10" value="3"><label for="q10_3">3 分</label>
+                        <input type="radio" id="q10_4" name="q10" value="4"><label for="q10_4">4 分</label>
+                        <input type="radio" id="q10_5" name="q10" value="5"><label for="q10_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">11. 我重視傳統和既定的規章制度，認為這些是建立秩序的基礎。(S)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q11_1" name="q11" value="1"><label for="q11_1">1 分</label>
+                        <input type="radio" id="q11_2" name="q11" value="2"><label for="q11_2">2 分</label>
+                        <input type="radio" id="q11_3" name="q11" value="3"><label for="q11_3">3 分</label>
+                        <input type="radio" id="q11_4" name="q11" value="4"><label for="q11_4">4 分</label>
+                        <input type="radio" id="q11_5" name="q11" value="5"><label for="q11_5">5 分</label>
+                    </div>
+                </li>
+                <li class="question-item">
+                    <div class="question-text">12. 我常常有「預感」，而且我的預感通常是準確的。(I)</div>
+                    <div class="score-scale">
+                        <input type="radio" id="q12_1" name="q12" value="1"><label for="q12_1">1 分</label>
+                        <input type="radio" id="q12_2" name="q12" value="2"><label for="q12_2">2 分</label>
+                        <input type="radio" id="q12_3" name="q12" value="3"><label for="q12_3">3 分</label>
+                        <input type="radio" id="q12_4" name="q12" value="4"><label for="q12_4">4 分</label>
+                        <input type="radio" id="q12_5" name="q12" value="5"><label for="q12_5">5 分</label>
+                    </div>
+                </li>
+            </ul>
+            <p id="error-message" style="display: none;">請完成所有題目！</p>
+            <button type="submit" class="calculate-button">查看我的「平衡器」</button>
+        </form>
+    </div>
+
+    <div class="section" id="results-section" style="display: none;">
+        <h2>三、 計分方式</h2>
+        <p>請將同一個「權重代碼」下的分數相加，得到四個維度的原始總分：</p>
+        <table class="scoring-table">
+            <thead>
+                <tr>
+                    <th>代碼</th>
+                    <th>權重代碼名稱</th>
+                    <th>題目編號</th>
+                    <th>總分計算公式</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>T</td>
+                    <td>目標達成傾向 (Task)</td>
+                    <td>1, 5, 9</td>
+                    <td>T1 分數 + T5 分數 + T9 分數</td>
+                </tr>
+                <tr>
+                    <td>H</td>
+                    <td>關係和諧傾向 (Harmony)</td>
+                    <td>2, 6, 10</td>
+                    <td>H2 分數 + H6 分數 + H10 分數</td>
+                </tr>
+                <tr>
+                    <td>S</td>
+                    <td>現狀穩定傾向 (Stability)</td>
+                    <td>3, 7, 11</td>
+                    <td>S3 分數 + S7 分數 + S11 分數</td>
+                </tr>
+                <tr>
+                    <td>I</td>
+                    <td>內在直覺傾向 (Intuition)</td>
+                    <td>4, 8, 12</td>
+                    <td>I4 分數 + I8 分數 + I12 分數</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>單一權重總分範圍： 3 (最低) ∼ 15 (最高)</p>
+
+        <h3 class="summary-score">您的各項總分：</h3>
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>傾向類型</th>
+                    <th>分數</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>目標達成傾向 (T)</td>
+                    <td id="scoreT"></td>
+                </tr>
+                <tr>
+                    <td>關係和諧傾向 (H)</td>
+                    <td id="scoreH"></td>
+                </tr>
+                <tr>
+                    <td>現狀穩定傾向 (S)</td>
+                    <td id="scoreS"></td>
+                </tr>
+                <tr>
+                    <td>內在直覺傾向 (I)</td>
+                    <td id="scoreI"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="final-results">
+            <p>您的「主要內在衝突傾向」是：</p>
+            <p class="highlight" id="main-tendency"></p>
+        </div>
+    </div>
+
+    <div class="section" id="analysis-section" style="display: none;">
+        <h2>四、 結果與解析</h2>
+        <div id="result-detail"></div>
+    </div>
+
+    <script>
+        document.getElementById('conflict-quiz').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const scores = {};
+            let allQuestionsAnswered = true;
+
+            for (let i = 1; i <= 12; i++) {
+                const questionName = `q${i}`;
+                const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+                if (selected) {
+                    scores[questionName] = parseInt(selected.value);
+                } else {
+                    allQuestionsAnswered = false;
+                    break;
+                }
+            }
+
+            if (!allQuestionsAnswered) {
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('results-section').style.display = 'none';
+                document.getElementById('analysis-section').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('error-message').style.display = 'none';
+            }
+
+            // Calculate total scores for each tendency
+            const totalT = scores.q1 + scores.q5 + scores.q9;
+            const totalH = scores.q2 + scores.q6 + scores.q10;
+            const totalS = scores.q3 + scores.q7 + scores.q11;
+            const totalI = scores.q4 + scores.q8 + scores.q12;
+
+            document.getElementById('scoreT').textContent = totalT;
+            document.getElementById('scoreH').textContent = totalH;
+            document.getElementById('scoreS').textContent = totalS;
+            document.getElementById('scoreI').textContent = totalI;
+
+            const tendencyScores = {
+                'T - 目標達成傾向 (Task-Oriented)': totalT,
+                'H - 關係和諧傾向 (Harmony-Oriented)': totalH,
+                'S - 現狀穩定傾向 (Stability-Oriented)': totalS,
+                'I - 內在直覺傾向 (Intuition-Oriented)': totalI
+            };
+
+            let maxScore = -1;
+            let mainTendencies = [];
+
+            for (const type in tendencyScores) {
+                if (tendencyScores[type] > maxScore) {
+                    maxScore = tendencyScores[type];
+                    mainTendencies = [type];
+                } else if (tendencyScores[type] === maxScore) {
+                    mainTendencies.push(type);
+                }
+            }
+
+            document.getElementById('main-tendency').textContent = mainTendencies.join('、');
+
+            const resultDetailDiv = document.getElementById('result-detail');
+            resultDetailDiv.innerHTML = ''; // Clear previous results
+
+            mainTendencies.forEach(tendency => {
+                let content = '';
+                switch (tendency) {
+                    case 'T - 目標達成傾向 (Task-Oriented)':
+                        content = `
+                            <div class="result-type">
+                                <h3>主要類型一：T - 目標達成傾向 (Task-Oriented)</h3>
+                                <p>你的「平衡器」： <strong>結果與效率</strong></p>
+                                <p><strong>優勢：</strong> 你是一個高效、專注的執行者。你擅長制定清晰的路線圖，並願意投入大量精力來實現設定的目標。</p>
+                                <p><strong>潛在衝突：</strong> 你容易忽略過程中的人際情感或個人疲憊。你可能會傾向於將人際關係視為實現目標的工具。</p>
+                                <div class="advice">
+                                    <p><strong>成長建議：</strong> 學習在專注於目標的同時，為自己和他人設定情感休息區。試著問自己：「這件事必須現在完成嗎？它會不會影響我與重要人物的關係？」</p>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'H - 關係和諧傾向 (Harmony-Oriented)':
+                        content = `
+                            <div class="result-type">
+                                <h3>主要類型二：H - 關係和諧傾向 (Harmony-Oriented)</h3>
+                                <p>你的「平衡器」： <strong>情感與共鳴</strong></p>
+                                <p><strong>優勢：</strong> 你是團隊中的潤滑劑和支持者。你擁有高度的同理心，擅長覺察他人的需求，並致力於維護環境的和平與和諧。你的人際關係通常良好且穩定。</p>
+                                <p><strong>潛在衝突：</strong> 你容易因為害怕衝突而犧牲自己的真實需求，導致內心產生壓抑和委屈。你在做決定時，可能會過分考慮別人的感受而失去自我。</p>
+                                <div class="advice">
+                                    <p><strong>成長建議：</strong> 練習<strong>「有建設性的衝突」</strong>。學會在不攻擊他人的情況下，清晰且溫和地表達自己的不同意見或需求。記住：真正的和諧，是建立在真實表達的基礎上。</p>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'S - 現狀穩定傾向 (Stability-Oriented)':
+                        content = `
+                            <div class="result-type">
+                                <h3>主要類型三：S - 現狀穩定傾向 (Stability-Oriented)</h3>
+                                <p>你的「平衡器」： <strong>秩序與安全</strong></p>
+                                <p><strong>優勢：</strong> 你是個謹慎、有條理的決策者。你重視安全、規律和可預測性，這讓你避免了許多風險和混亂。你適合擔任需要細節和長遠規劃的角色。</p>
+                                <p><strong>潛在衝突：</strong> 你容易抗拒改變和新事物，可能錯過成長的機會。在面對快速變化的環境時，你會感到焦慮不安，並可能會因為過度分析而陷入「分析癱瘓」。</p>
+                                <div class="advice">
+                                    <p><strong>成長建議：</strong> 嘗試在生活的小細節中接受一些<strong>「可控的驚喜」。例如，每週嘗試一道新菜，或走一條不同的回家路。讓自己習慣於有規劃的冒險</strong>。</p>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'I - 內在直覺傾向 (Intuition-Oriented)':
+                        content = `
+                            <div class="result-type">
+                                <h3>主要類型四：I - 內在直覺傾向 (Intuition-Oriented)</h3>
+                                <p>你的「平衡器」： <strong>靈感與自發性</strong></p>
+                                <p><strong>優勢：：</strong> 你是個充滿創意、靈活變通的人。你擁有優秀的洞察力，能快速抓住核心重點或未來的趨勢。你的行動力強，不被既有框架所限制。</p>
+                                <p><strong>潛在衝突：</strong> 你容易缺乏持久性和規劃能力，可能因為過於相信直覺而忽視重要的細節或風險。你可能會因為衝動的決定而後悔。</p>
+                                <div class="advice">
+                                    <p><strong>成長建議：</strong> 學習將直覺轉化為<strong>「結構化行動」。當靈感來臨時，不要急著執行，先給自己 30 分鐘將直覺產生的想法寫成三個具體步驟</strong>，這能幫助你將直覺落實為有價值的成果。</p>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                }
+                resultDetailDiv.innerHTML += content;
+            });
+
+            document.getElementById('results-section').style.display = 'block';
+            document.getElementById('analysis-section').style.display = 'block';
+
+            // Scroll to results
+            document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
